@@ -5,11 +5,14 @@ CONFIGFILE="/usr/local/etc/copyparty/copyparty.conf"
 PYTHON_EXECUTABLE="/usr/local/bin/python3"
 PYTHON_SERVICE="/usr/local/opnsense/scripts/copyparty/copyparty-sfx.py"
 LOGFILE="/var/log/copyparty.log"
+DATADIR="/usr/local/share/copyparty"
 
 mkdir -p $(dirname ${CONFIGFILE})
 
 case "$1" in
 start)
+    mkdir -p ${DATADIR}
+    chown -R nobody:nobody ${DATADIR}
     echo "--- Attempting to start service at $(date) ---" >> ${LOGFILE}
     if [ -f $PIDFILE ] && ps -p $(cat $PIDFILE) > /dev/null; then
         echo "Copyparty is already running." >> ${LOGFILE}
