@@ -9,8 +9,7 @@
         <id>copyparty.general.config_content</id>
         <label>Configuration</label>
         <type>textbox</type>
-
-			<style>opnsense_standard_textarea</style>
-		<help>Enter the contents of your Copyparty config file here. This file will be loaded using the PRTY_CONFIG environment variable.</help>
+        <style>opnsense_standard_textarea</style>
+		<help>Enter the contents of your Copyparty config file here. This file will be loaded using the PRTY_CONFIG environment variable. Visit https://github.com/9001/copyparty for more info.</help>
     </field>
 </form>
