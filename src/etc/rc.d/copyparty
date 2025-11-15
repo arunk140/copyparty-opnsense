@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# PROVIDE: copyparty
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="copyparty"
+rcvar="copyparty_enable"
+
+load_rc_config ${name}
+
+: ${copyparty_enable:="NO"}
+
+start_cmd="/usr/local/sbin/configctl copyparty start"
+stop_cmd="/usr/local/sbin/configctl copyparty stop"
+
+run_rc_command "$1"

@@ -1,0 +1,33 @@
+<model>
+    <mount>//OPNsense/copyparty</mount>
+    <description>Copyparty service configuration</description>
+    <items>
+        <general>
+            <Enabled type="BooleanField">
+                <default>0</default>
+                <Required>Y</Required>
+            </Enabled>
+            <config_content type="TextField">
+                <default>
+         <![CDATA[
+[global]
+  p: 8086
+  e2dsa  # enable file indexing and filesystem scanning
+  e2ts   # and enable multimedia indexing
+  z-on: 192.168.0.0/16
+  z, qr
+
+[accounts]
+  admin: partycopyparty
+
+[/]
+  /usr/local/share/copyparty
+  accs:
+    rwmd: admin]]>
+		</default>
+                <ValidationMessage>Content must be valid configuration.</ValidationMessage>
+            </config_content>
+        </general>
+    </items>
+</model>
+

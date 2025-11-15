@@ -1,0 +1,10 @@
+<acl>
+    <page-services-copyparty>
+        <name>WebCfg - Services: Copyparty</name>
+        <description>Allow access to the Copyparty service page.</description>
+        <patterns>
+            <pattern>ui/copyparty/*</pattern>
+            <pattern>api/copyparty/*</pattern>
+        </patterns>
+    </page-services-copyparty>
+</acl>

@@ -1,0 +1,16 @@
+<form>
+    <field>
+        <id>copyparty.general.Enabled</id>
+        <label>Enable Copyparty</label>
+        <type>checkbox</type>
+        <help>Enable this to start the Copyparty server and have it start on boot.</help>
+    </field>
+    <field>
+        <id>copyparty.general.config_content</id>
+        <label>Configuration</label>
+        <type>textbox</type>
+
+			<style>opnsense_standard_textarea</style>
+		<help>Enter the contents of your Copyparty config file here. This file will be loaded using the PRTY_CONFIG environment variable.</help>
+    </field>
+</form>
