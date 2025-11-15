@@ -23,7 +23,12 @@ start)
 
     daemon -u nobody -p ${PIDFILE} ${PYTHON_EXECUTABLE} ${PYTHON_SERVICE} >> ${LOGFILE} 2>&1 
     # echo $! > $PIDFILE
-    echo "Service started with PID $(cat $PIDFILE)." >> ${LOGFILE}
+    sleep 1
+    if [ -f $PIDFILE ]; then
+        echo "Copyparty started with PID $(cat $PIDFILE)." >> ${LOGFILE}
+    else
+        echo "Copyparty failed to start. Check logs for errors." >> ${LOGFILE}
+    fi
     ;;
 stop)
     if [ ! -f $PIDFILE ]; then
